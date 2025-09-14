@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumine - Beleza & Autocuidado Feminino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-luxury { font-family: 'Playfair Display', serif; }
+        .font-modern { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #f3e8ff 60%, #e0e7ff 100%);
+            position: relative;
+        }
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.15"/><circle cx="10" cy="60" r="0.5" fill="%23ffffff" opacity="0.15"/><circle cx="90" cy="40" r="0.5" fill="%23ffffff" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+        .product-card { 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(145deg, #ffffff 0%, #fafafa 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        .product-card:hover { 
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(236, 72, 153, 0.15), 0 0 0 1px rgba(236, 72, 153, 0.1);
+        }
+        .floating-animation { animation: float 4s ease-in-out infinite; }
+        @keyframes float { 
+            0%, 100% { transform: translateY(0px) rotate(0deg); } 
+            25% { transform: translateY(-8px) rotate(1deg); }
+            50% { transform: translateY(-15px) rotate(0deg); } 
+            75% { transform: translateY(-8px) rotate(-1deg); }
+        }
+        .premium-button {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 50%, #9d174d 100%);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .premium-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .premium-button:hover::before {
+            left: 100%;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .image-placeholder {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px dashed #d1d5db;
+            position: relative;
+            overflow: hidden;
+        }
+        .image-placeholder::after {
+            content: '📸 Adicione sua foto aqui com Canva Pro';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #6b7280;
+            font-size: 0.875rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header Premium -->
+    <header class="glass-effect sticky top-0 z-50 border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-pink-600 font-luxury">✨ Lumine</div>
+                    <span class="ml-2 text-xs bg-gradient-to-r from-pink-500 to-purple-600 text-white px-2 py-1 rounded-full font-modern">PRO</span>
+                </div>
+                <nav class="hidden md:flex space-x-8 font-modern">
+                    <a href="#home" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">Início</a>
+                    <a href="#products" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">Produtos</a>
+                    <a href="#about" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">Sobre</a>
+                    <a href="#contact" class="text-gray-700 hover:text-pink-600 transition-colors font-medium">Contato</a>
+                </nav>
+                <button class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section Premium -->
+    <section id="home" class="gradient-bg py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-100/50 via-purple-50/30 to-blue-50/50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center">
+                <div class="floating-animation inline-block text-7xl mb-8 filter drop-shadow-lg">💄</div>
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-800 mb-8 font-luxury text-shadow">
+                    Desperte sua <span class="bg-gradient-to-r from-pink-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">beleza natural</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto font-modern leading-relaxed">
+                    Produtos de beleza e autocuidado selecionados especialmente para você. 
+                    Entrega segura em sua casa com pagamento na entrega.
+                </p>
+                <button onclick="scrollToProducts()" class="premium-button text-white px-10 py-5 rounded-full text-lg font-semibold hover:scale-105 transition-all duration-300 font-modern">
+                    Descobrir Produtos Exclusivos
+                </button>
+            </div>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 text-4xl opacity-20 floating-animation" style="animation-delay: -1s;">🌸</div>
+        <div class="absolute top-40 right-20 text-3xl opacity-20 floating-animation" style="animation-delay: -2s;">✨</div>
+        <div class="absolute bottom-20 left-20 text-5xl opacity-20 floating-animation" style="animation-delay: -0.5s;">💅</div>
+    </section>
+
+    <!-- Benefits Section Premium -->
+    <section class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4 font-luxury">Por que escolher a Lumine?</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-pink-500 to-purple-600 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 glass-effect rounded-2xl hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-6 floating-animation">🚚</div>
+                    <h3 class="text-xl font-semibold mb-4 font-luxury">Entrega Segura</h3>
+                    <p class="text-gray-600 font-modern">Receba seus produtos em casa com total segurança e rastreamento completo</p>
+                </div>
+                <div class="text-center p-8 glass-effect rounded-2xl hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-6 floating-animation" style="animation-delay: -1s;">💳</div>
+                    <h3 class="text-xl font-semibold mb-4 font-luxury">Pague na Entrega</h3>
+                    <p class="text-gray-600 font-modern">Pagamento apenas quando receber o produto. Sem riscos, total confiança</p>
+                </div>
+                <div class="text-center p-8 glass-effect rounded-2xl hover:scale-105 transition-all duration-300">
+                    <div class="text-5xl mb-6 floating-animation" style="animation-delay: -2s;">⭐</div>
+                    <h3 class="text-xl font-semibold mb-4 font-luxury">Qualidade Premium</h3>
+                    <p class="text-gray-600 font-modern">Produtos selecionados com máxima qualidade e garantia de satisfação</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section Premium -->
+    <section id="products" class="py-24 bg-gradient-to-br from-gray-50 to-pink-50/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6 font-luxury">Nossos Produtos Exclusivos</h2>
+                <p class="text-xl text-gray-600 font-modern">Cuidados especiais para sua beleza, selecionados com carinho</p>
+                <div class="w-32 h-1 bg-gradient-to-r from-pink-500 to-purple-600 mx-auto rounded-full mt-6"></div>
+            </div>
+            
+            <!-- Dica Canva Pro -->
+            <div class="mb-12 p-6 premium-gradient rounded-2xl text-white text-center">
+                <div class="text-3xl mb-3">🎨</div>
+                <h3 class="text-xl font-semibold mb-2 font-luxury">Dica Canva Pro</h3>
+                <p class="font-modern">Substitua os emojis por fotos reais dos produtos usando o removedor de fundo automático e milhões de imagens premium!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10" id="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section Premium -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-50/30 to-purple-50/20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-8 font-luxury">Sobre a Lumine</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full mb-8"></div>
+                    <p class="text-lg text-gray-600 mb-6 font-modern leading-relaxed">
+                        A Lumine nasceu da paixão por realçar a beleza natural de cada mulher. 
+                        Acreditamos que o autocuidado é um ato de amor próprio e selecionamos 
+                        cuidadosamente cada produto para oferecer o melhor em beleza e bem-estar.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8 font-modern leading-relaxed">
+                        Com nosso sistema de entrega segura e pagamento na entrega, você pode 
+                        experimentar nossos produtos com total tranquilidade e confiança.
+                    </p>
+                    <div class="flex items-center space-x-4 p-4 glass-effect rounded-xl">
+                        <div class="text-3xl floating-animation">🌸</div>
+                        <span class="text-pink-600 font-semibold font-luxury text-lg">Sua beleza, nossa missão</span>
+                    </div>
+                </div>
+                <div class="text-center relative">
+                    <!-- Placeholder para imagem Canva Pro -->
+                    <div class="image-placeholder w-80 h-80 mx-auto rounded-3xl mb-6"></div>
+                    <p class="text-sm text-gray-500 font-modern">💡 Com Canva Pro: Adicione uma foto profissional sua ou da equipe aqui!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section Premium -->
+    <section id="contact" class="py-24 gradient-bg relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-8 font-luxury">Entre em Contato</h2>
+            <p class="text-xl text-gray-600 mb-10 font-modern max-w-2xl mx-auto">
+                Tem dúvidas? Quer saber mais sobre nossos produtos? Fale conosco!
+            </p>
+            <a href="https://wa.me/5511978235320?text=Olá! Gostaria de saber mais sobre os produtos da Lumine" 
+               target="_blank" 
+               class="inline-flex items-center bg-green-500 text-white px-10 py-5 rounded-full text-lg font-semibold hover:bg-green-600 hover:scale-105 transition-all duration-300 shadow-2xl font-modern">
+                <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                </svg>
+                Falar no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer Premium -->
+    <footer class="bg-gray-900 text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center">
+                <div class="text-3xl font-bold text-pink-400 mb-6 font-luxury">✨ Lumine</div>
+                <p class="text-gray-400 mb-8 font-modern text-lg">Beleza & Autocuidado Feminino</p>
+                <div class="flex justify-center space-x-8 mb-10">
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors font-modern hover:scale-110 transform duration-200">Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors font-modern hover:scale-110 transform duration-200">Facebook</a>
+                    <a href="#" class="text-gray-400 hover:text-pink-400 transition-colors font-modern hover:scale-110 transform duration-200">WhatsApp</a>
+                </div>
+                <div class="w-24 h-1 bg-gradient-to-r from-pink-500 to-purple-600 mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-600 text-sm font-modern">© 2024 Lumine. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal Premium -->
+    <div id="productModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="glass-effect rounded-3xl max-w-3xl w-full p-8 relative max-h-[90vh] overflow-y-auto border border-white/20">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-500 hover:text-gray-700 hover:scale-110 transition-all">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Produtos da Lumine
+        const products = [
+            {
+                id: 1,
+                name: "Progressiva Organic Lizz",
+                price: "R$ 147,00",
+                image: "🌿",
+                description: "Organic Lizz é um produto de tratamento capilar inovador que utiliza ingredientes naturais!",
+                fullDescription: "Organic Lizz é um tratamento capilar inovador que utiliza ingredientes naturais, como carbocisteína e hidrolizado de queratina, para alisar e dar brilho aos cabelos. Ele é compatível com todos os tipos de cabelo, seja ele crespo, liso ou loiro, e pode ser aplicado em casa em poucos minutos, resultando em liso perfeito sem a necessidade de formol. O produto é conhecido por sua ação anti-frizz e melhora a saúde dos fios, proporcionando resultados visíveis em 4 a 6 semanas de uso.",
+                benefits: ["Ingredientes naturais", "Sem formol", "Compatível com todos os tipos de cabelo", "Aplicação em casa", "Ação anti-frizz", "Resultados em 4-6 semanas"]
+            },
+            {
+                id: 2,
+                name: "Máscara Capilar Karseell",
+                price: "R$ 137,00",
+                image: "✨",
+                description: "A Karseell é uma máscara capilar profissional de reconstrução capilar com colágeno, óleo de argan e ativos naturais!",
+                fullDescription: "A Karseell é uma máscara capilar profissional de reconstrução capilar com colágeno, óleo de argan e ativos naturais que transforma cabelos danificados em fios hidratados, sedosos e com brilho de salão em 15 minutos! Ela é especialmente conhecida por sua fórmula que contém colágeno, que ajuda a fortalecer e hidratar os fios, tornando-os mais suaves e resistentes. Além disso, a máscara é enriquecida com vitaminas, aminoácidos e óleos essenciais, proporcionando nutrição intensa e brilho aos cabelos. É ideal para quem tem cabelos secos, danificados ou quimicamente tratados, e pode ser utilizada regularmente para melhorar a saúde e a aparência do cabelo. NÃO CONTÉM FORMOL.",
+                benefits: ["Reconstrução em 15 minutos", "Com colágeno e óleo de argan", "Sem formol", "Vitaminas e aminoácidos", "Ideal para cabelos danificados", "Brilho de salão"]
+            },
+            {
+                id: 3,
+                name: "Clareador de Manchas de pele",
+                price: "R$ 119,00",
+                image: "🌺",
+                description: "O Clareador de Manchas de pele Amazolé é um produto que combina a ciência da dermatologia com ingredientes naturais da Amazônia!",
+                fullDescription: "O Clareador de Manchas de pele Amazolé é um produto que combine a ciência da dermatologia com ingredientes naturais da Amazônia. Ele é formulado para clarear manchas indesejadas, como melasma e marcas de acne, e é eficaz em todos os tipos de pele, incluindo as mais sensíveis. O produto promete resultados visíveis em poucas semanas de uso contínuo, ajudando a uniformizar o tom da pele e a reduzir a hiperpigmentação.",
+                benefits: ["Ingredientes da Amazônia", "Clarea melasma e marcas de acne", "Para todos os tipos de pele", "Resultados em poucas semanas", "Uniformiza o tom da pele", "Reduz hiperpigmentação"]
+            },
+            {
+                id: 4,
+                name: "Depilador a Laser Flex",
+                price: "R$ 129,99",
+                image: "⚡",
+                description: "O Depilador Laser Flex é um dispositivo de depilação que utiliza a tecnologia de depilação a laser para remover os pelos de forma eficaz e indolor!",
+                fullDescription: "O Depilador Laser Flex é um dispositivo de depilação que utiliza a tecnologia de depilação a laser para remover os pelos de forma eficaz e indolor. Ele possui lâmina de microfoil, que permite a remoção dos pelos diretamente na raiz, evitando irritações e manchas escuras na pele. O depilador é antiálergico e é ideal para áreas delicadas do corpo, como buço e queixo. Além disso, o Laser Flex é um depilador acessível e eficiente, permitindo uma depilação rápida e saudável.",
+                benefits: ["Tecnologia laser", "Depilação indolor", "Lâmina de microfoil", "Antiálergico", "Ideal para áreas delicadas", "Remoção na raiz"]
+            },
+            {
+                id: 5,
+                name: "Escova Alisadora 3 em 1",
+                price: "R$ 139,99",
+                image: "💇‍♀️",
+                description: "A Escova Alisadora 3 em 1 é um aparelho multifuncional que permite alisar, modelar e secar os cabelos em um único dispositivo!",
+                fullDescription: "A Escova Alisadora 3 em 1 é um aparelho multifuncional que permite alisar, modelar e secar os cabelos em um único dispositivo. Ela utiliza tecnologia avançada, como íons negativos, para proteger os fios e reduzir o frizz, além de proporcionar um acabamento profissional. Essa escova é ideal para todos os tipos de cabelo, desde lisos até cacheados, e oferece resultados rápidos e eficientes, economizando tempo e dinheiro.",
+                benefits: ["3 funções em 1", "Tecnologia de íons negativos", "Reduz o frizz", "Acabamento profissional", "Para todos os tipos de cabelo", "Economiza tempo"]
+            },
+            {
+                id: 6,
+                name: "American Fit",
+                price: "R$ 167,00",
+                image: "💊",
+                description: "American Fit é um suplemento alimentar desenvolvido para ajudar no emagrecimento de forma saudável e natural!",
+                fullDescription: "American Fit é um suplemento alimentar desenvolvido para ajudar no emagrecimento de forma saudável e natural. Ele contém fibras que promovem a queima de gordura, reduzem a absorção de açúcares e gorduras, e ajudam a controlar o apetite. O produto é composto por ingredientes como cúrcuma, café verde, picolinate de cromo, spirulina e goma guar, que trabalham em conjunto para acelerar o metabolismo e melhorar a digestão. Muitos usuários relatam resultados positivos, como redução do inchaço e aumento da saciedade, mas os resultados podem variar de pessoa para pessoa.",
+                benefits: ["Queima de gordura natural", "Reduz absorção de açúcares", "Controla o apetite", "Acelera o metabolismo", "Melhora a digestão", "Reduz o inchaço", "Aumenta a saciedade"]
+            }
+        ];
+
+        // Load products with premium styling
+        function loadProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card rounded-3xl shadow-xl overflow-hidden cursor-pointer border border-white/20" onclick="openProductModal(${product.id})">
+                    <div class="p-8 text-center">
+                        <div class="text-7xl mb-6 floating-animation">${product.image}</div>
+                        <div class="image-placeholder w-full h-32 rounded-xl mb-4 text-xs"></div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-800 font-luxury">${product.name}</h3>
+                        <p class="text-gray-600 mb-4 font-modern leading-relaxed">${product.description}</p>
+                        <div class="text-3xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent mb-6 font-luxury">${product.price}</div>
+                        <button class="premium-button text-white px-8 py-4 rounded-full hover:scale-105 transition-all duration-300 w-full font-modern font-semibold">
+                            Ver Detalhes Premium
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Open product modal with premium styling
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <div class="text-center">
+                    <div class="text-7xl mb-6 floating-animation">${product.image}</div>
+                    <h2 class="text-3xl font-bold mb-4 text-gray-800 font-luxury">${product.name}</h2>
+                    <p class="text-gray-600 mb-6 font-modern leading-relaxed">${product.fullDescription}</p>
+                    <div class="text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent mb-8 font-luxury">${product.price}</div>
+                    
+                    <!-- Galeria Premium Canva Pro -->
+                    <div class="mb-8">
+                        <h3 class="font-semibold mb-4 text-gray-800 text-left font-luxury text-xl">📸 Galeria Premium (Canva Pro):</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="image-placeholder h-32 rounded-xl"></div>
+                            <div class="image-placeholder h-32 rounded-xl"></div>
+                        </div>
+                        <div class="image-placeholder h-40 rounded-xl mb-4"></div>
+                        <div class="glass-effect rounded-xl p-4">
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">🎨</div>
+                                <p class="text-sm text-gray-600 mb-3 font-modern">Com Canva Pro você pode:</p>
+                                <div class="space-y-1 text-xs text-gray-500 font-modern">
+                                    <p>• Usar o removedor de fundo automático</p>
+                                    <p>• Acessar milhões de fotos premium</p>
+                                    <p>• Criar composições profissionais</p>
+                                    <p>• Adicionar efeitos e filtros exclusivos</p>
+                                </div>
+                                <button onclick="uploadMedia(${product.id})" class="mt-4 premium-button text-white px-6 py-3 rounded-xl hover:scale-105 transition-all text-sm font-modern">
+                                    🚀 Upgrade com Canva Pro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-left mb-8 glass-effect rounded-xl p-6">
+                        <h3 class="font-semibold mb-4 text-gray-800 font-luxury text-lg">✨ Benefícios Premium:</h3>
+                        <ul class="space-y-2">
+                            ${product.benefits.map(benefit => `<li class="text-gray-600 font-modern flex items-center"><span class="text-pink-500 mr-2">•</span>${benefit}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-8 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2 font-modern">Seu nome:</label>
+                            <input type="text" id="nameInput" placeholder="Digite seu nome" class="w-full px-6 py-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent font-modern">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2 font-modern">Verificar disponibilidade na sua região:</label>
+                            <input type="text" id="cepInput" placeholder="Digite seu CEP" class="w-full px-6 py-4 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent font-modern">
+                        </div>
+                    </div>
+                    
+                    <button onclick="checkAvailability('${product.name}')" class="bg-green-500 text-white px-8 py-4 rounded-xl hover:bg-green-600 hover:scale-105 transition-all w-full mb-4 font-modern font-semibold shadow-lg">
+                        <svg class="w-6 h-6 inline mr-3" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                        </svg>
+                        Verificar e Solicitar via WhatsApp
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        // Check availability and redirect to WhatsApp
+        function checkAvailability(productName) {
+            const name = document.getElementById('nameInput').value.trim();
+            const cep = document.getElementById('cepInput').value.trim();
+            
+            if (!name) {
+                alert('Por favor, digite seu nome.');
+                return;
+            }
+            
+            if (!cep) {
+                alert('Por favor, digite seu CEP para verificar a disponibilidade.');
+                return;
+            }
+            
+            const message = `Ola, me chamo ${name} estive no seu site e me interessei pelo seguinte produto: ${productName}! Gostaria de mais informacoes e verificar a disponibilidade de entrega.. este e meu cep: ${cep}.`;
+            
+            const phoneNumber = '5511978235320';
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+            closeModal();
+        }
+
+        // Smooth scroll to products
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Load products on page load
+        document.addEventListener('DOMContentLoaded', loadProducts);
+
+        // Upload media function with Canva Pro tips
+        function uploadMedia(productId) {
+            alert('🎨 DICAS CANVA PRO para seu site:\n\n✨ FOTOS PROFISSIONAIS:\n• Use o removedor de fundo automático\n• Acesse milhões de fotos premium\n• Crie mockups profissionais dos produtos\n\n🎯 ELEMENTOS PREMIUM:\n• Adicione ícones e ilustrações exclusivas\n• Use fontes premium (Playfair, Montserrat, etc.)\n• Aplique efeitos e filtros profissionais\n\n📱 DESIGN RESPONSIVO:\n• Teste em diferentes tamanhos\n• Use grids e alinhamentos perfeitos\n• Otimize para mobile e desktop\n\nSeu site ficará 10x mais profissional!');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Add premium interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add parallax effect to hero section
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.gradient-bg');
+                if (parallax) {
+                    const speed = scrolled * 0.5;
+                    parallax.style.transform = `translateY(${speed}px)`;
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97f2e553e68b4b4a',t:'MTc1Nzg4NDQ4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
